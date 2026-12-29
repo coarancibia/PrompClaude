@@ -1,6 +1,8 @@
 # Perfil de proyecto: <nombre del proyecto o país>
 
-Copiar este archivo como `references/perfiles/<proyecto>.md` y llenarlo. Todo campo que no se conozca se deja como "Por definir"; no se completa con datos de otro proyecto.
+Copiar este archivo como `<proyecto>.md` y llenarlo. Guardarlo en la carpeta o el conocimiento del proyecto, o en `references/perfiles/` antes de empaquetar la skill. Todo campo que no se conozca se deja como "Por definir"; no se completa con datos de otro proyecto. No incluir contraseñas, tokens de acceso ni datos personales de usuarios.
+
+**Última verificación del perfil:** DD/MM/AAAA · quién la hizo.
 
 ## Jira
 
@@ -21,6 +23,10 @@ Copiar este archivo como `references/perfiles/<proyecto>.md` y llenarlo. Todo ca
 | Idioma del copy de interfaz | |
 | Idioma del Hand Off | Español por defecto |
 | Moneda y formato de montos de ejemplo | |
+| Tono | Manual disponible, o "sin manual: no inventar modismos" |
+| Formato de fecha y hora | |
+| Formato de teléfono | |
+| Documento de identidad | Nombre y formato, sin datos reales |
 
 ## Figma
 
@@ -33,6 +39,9 @@ Copiar este archivo como `references/perfiles/<proyecto>.md` y llenarlo. Todo ca
 | Colección de variables | Nombre |
 | Modo de variables a usar | Por ejemplo "Light" o el nombre del modo del país |
 | Convenciones de nombres de frames | Estados, dispositivos |
+| Fuente de verdad de tokens | Sistema de diseño o documento |
+| Esquema de nombres de tokens | Patrones válidos y qué se considera fuera de esquema |
+| Primitivos permitidos de forma directa | |
 
 ## Reglas del proyecto
 

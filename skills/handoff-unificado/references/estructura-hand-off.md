@@ -22,7 +22,6 @@ Convención de estado en todas las tablas: `Definido` · `Por confirmar` · `No 
 - 12. Datos, dependencias y analytics (condicional)
 - 13. Pendientes y discrepancias
 - 14. Equipo y recursos
-- Lectura de Figma
 - Variaciones por tipo de módulo
 - Lista de verificación final
 
@@ -49,7 +48,7 @@ Cada sección se titula con `###` y su número.
 | Pendientes | Total · de los cuales bloqueantes (se cuentan desde la sección 13) |
 | Estado de preparación | Listo para dev / Listo con pendientes / No listo para dev |
 
-Regla de cálculo del estado: sin filas en la 13 → Listo para dev. Filas sin bloqueantes → Listo con pendientes. Al menos una bloqueante → No listo para dev.
+El estado se calcula desde la sección 13 con la regla de `SKILL.md` ("Estado de preparación").
 
 ## 1. Alcance (Fija)
 
@@ -80,7 +79,7 @@ Tabla principal, una fila por estado:
 | Con selección / con error / carga / vacío | ... | ... |
 | Éxito / error de servicio | Definido en `<ticket>` o "No definido" | Ídem |
 
-- Los estados que faltan por diseñar se listan con Estado "No definido" y pasan a la sección 13.
+- En esta tabla, "Estado" es el estado de la pantalla. Los que faltan por diseñar llevan "No definido" en la celda del dispositivo y pasan a la sección 13.
 - Si el flujo tiene pantallas previas que son solo contexto, agregar una segunda tabla rotulada **Contexto (flujo existente, solo contexto)** con las mismas columnas.
 - Enlace al diagrama de flujo si existe.
 - Notas del Figma para desarrollo: copiarlas como viñetas, citando que son notas del Figma.
@@ -91,7 +90,7 @@ Activar si el módulo reutiliza componentes con props ocultas, o necesita uno nu
 
 | Elemento | Componente (biblioteca) | Observación | Estado |
 | --- | --- | --- | --- |
-| Opción de motivo (×6) | Nombre del componente con [link] | Variantes y estados usados; si hay props ocultas, decirlo | Por confirmar |
+| Opción de selección | Nombre del componente con [link] | Variantes y estados usados; si hay props ocultas, decirlo | Por confirmar |
 
 Debajo, tres viñetas:
 
@@ -167,7 +166,7 @@ Un solo lugar para el comportamiento.
 | --- | --- | --- | --- |
 | R1 | Redactada como hecho verificable | HU / nota del Figma / diagrama / UX / documento de reglas | Definido |
 
-- Citar siempre la fuente. Marcar "Confirmado por <rol>" cuando el usuario lo validó en el chat.
+- Citar siempre la fuente. Marcar "Confirmado por <rol>" solo si la aprobación se recibió (consta en una fuente o el usuario la confirma). Si solo se pidió, Estado "Por confirmar" y, en la columna Fuente, "OK solicitado a <rol>".
 - Una regla que el diseño contradice no se resuelve aquí: se registra la regla vigente y el conflicto va a la sección 13.
 - Si el flujo continúa en otro módulo, decir "fuera de este alcance" y nombrar dónde sigue.
 
@@ -213,14 +212,20 @@ Marcar como "No definido" lo que las fuentes no dicen; no proponer nombres de ev
 | 1 | Hecho comprobable + decisión por tomar | Número | Sí / No | Rol o "Por asignar" | Ticket / frame / documento |
 
 - Orden: bloqueantes primero.
+- Un pendiente es un **hecho comprobable más una decisión por tomar**.
+- Citar la fuente (documento, ticket o frame por su nombre) y quién debe decidir. Si no se sabe el responsable, escribir "Por asignar".
+- Marcar "Bloquea dev" solo si impide implementar o validar; un copy menor por confirmar normalmente no bloquea.
+- Si algo no se pudo leer (notas de widgets, imágenes adjuntas), decirlo y pedir revisión manual. No suponer su contenido.
 - Cada "Por confirmar", "No extraído" y "No definido" de las otras secciones tiene su fila aquí.
 - Sin pendientes: "Sin pendientes al momento de la entrega". Esto solo es válido si **ninguna** tabla del documento tiene un estado pendiente.
 - Incluir las discrepancias entre fuentes (HU contra Figma, Figma contra Figma, Figma contra reglas) y los problemas de calidad del archivo.
 
 Ejemplos de redacción:
 
-- Bueno: "El copy del aviso dice que los beneficios terminan de inmediato; el documento de reglas indica que se mantienen hasta fin del período. Confirmar a qué caso corresponde este flujo."
+- Bueno: "El copy del aviso dice que el cambio aplica de inmediato; el documento de reglas indica que aplica al día siguiente. Confirmar cuál prevalece."
 - Malo: "Revisar el copy del aviso."
+
+**Ajustes sugeridos a la HU** (solo si los hay). Si el Figma ya resolvió algo que la HU lista como pendiente, no es un pendiente del Hand Off: va en una sublista bajo la tabla, fuera del contador, con una viñeta por ajuste y su evidencia. Cualquier otra diferencia entre la HU y el Figma sigue siendo una fila de la tabla. La HU no se edita.
 
 ## 14. Equipo y recursos (Fija)
 
@@ -247,20 +252,6 @@ Los nombres salen del ticket y del perfil. Si un rol no está asignado, escribir
 
 ---
 
-## Lectura de Figma
-
-Todo acceso es de solo lectura.
-
-1. **Resolver la sección vigente.** Los links de la HU se rompen cuando se reconstruye una sección. Si un node ID no existe, listar las secciones de la página y usar la vigente; informar que los links quedaron desactualizados.
-2. **Recorrer subsecciones.** Los estados de error suelen estar en una subsección propia.
-3. **Textos por frame.** Extraer los visibles ordenados por posición. Separar los comunes de los propios de cada estado. Leer completos los textos de modales.
-4. **Colores resueltos.** Leer el valor del token en el modo del perfil, no solo el color pintado. Detectar nodos en el modo equivocado y fills sin variable.
-5. **Componentes.** Anotar el componente del DS de cada elemento y si usa props ocultas.
-6. **Medidas.** Ancho y alto de contenedor y de elementos clave, por dispositivo.
-7. **Screenshot** de los frames dudosos.
-8. **Notas.** Copiar las notas para desarrollo. Si una nota es de un widget que no se puede leer, decirlo y pedir revisión manual.
-9. **Registrar la fecha** de la verificación en la ficha.
-
 ## Variaciones por tipo de módulo
 
 | Tipo de módulo | Secciones que suelen activarse | Qué cuidar |
@@ -285,4 +276,6 @@ Antes de mostrar o publicar:
 - [ ] Los criterios de aceptación cubren camino feliz, errores y límites.
 - [ ] No hay node IDs sueltos, solo links con etiqueta.
 - [ ] No hay marcadores de imagen genéricos ni valores inventados.
-- [ ] El formato es compatible con el destino (en Jira: asteriscos y corchetes escapados).
+- [ ] Ninguna aprobación solicitada figura como recibida.
+- [ ] Los ajustes sugeridos a la HU están fuera del contador de pendientes.
+- [ ] El formato es compatible con el destino (en Jira, ver `publicacion-jira.md`).
